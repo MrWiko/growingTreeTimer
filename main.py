@@ -124,7 +124,7 @@ while running:
         temp_todo.clear()
 
         for branch in branches_done[:int(elapsed_time//growth_rate+1)]:
-            branch.draw(screen)
+            branch.draw(screen, elapsed_time/growth_rate-elapsed_time//growth_rate)
             # if branch.is_end:
             #     Image('imgs\\flower_new.webp', branch.end_x, 
             #         branch.end_y, 20, 20).draw(screen)
