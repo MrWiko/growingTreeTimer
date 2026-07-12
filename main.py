@@ -1,6 +1,6 @@
 import pygame, math, time, random
 from time import gmtime, strftime
-from src import Button, line, draw_box, Branch, remap, id_range_for_level, Image
+from src import Button, line, draw_box, Branch, remap, id_range_for_level
 from opensimplex import noise2
 # or from src.draw_funcs import *
 
@@ -12,7 +12,7 @@ elapsed_time = 0 # Total time of the session
 pauses_total = 0 # Total time of all pauses 
 pauses_temp = 0 
 
-growth_rate = 2 # each new branch appears every x SECONDS
+growth_rate = 0.02 # each new branch appears every x SECONDS
 
 def getTimer():
     temp_time = time.time()
@@ -34,6 +34,8 @@ WIDTH = 800
 HEIGHT = 800
 screen = pygame.display.set_mode([WIDTH, HEIGHT])
 font = pygame.font.SysFont("Arial", 24)
+
+flower_image = pygame.transform.scale(pygame.image.load('imgs\\flower_new.webp'), (30, 30))
 
 root_id = random.uniform(*id_range_for_level(0))
 root = Branch(WIDTH/2, HEIGHT/1.1, 100, random.randint(-10, 10), 6, 0, root_id)
@@ -125,9 +127,8 @@ while running:
 
         for branch in branches_done[:int(elapsed_time//growth_rate+1)]:
             branch.draw(screen, elapsed_time/growth_rate-elapsed_time//growth_rate)
-            # if branch.is_end:
-            #     Image('imgs\\flower_new.webp', branch.end_x, 
-            #         branch.end_y, 20, 20).draw(screen)
+            if branch.is_end:
+                screen.blit(flower_image, (branch.end_x, branch.end_y))
 
 
     if not started:
