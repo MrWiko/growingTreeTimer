@@ -1,5 +1,8 @@
 import pygame, math, random 
 
+def remap(value, new_min, new_max):
+    return new_min + (value + 1) / 2 * (new_max - new_min)
+
 def line(screen, x, y, length, theta): # Draws "branches"
     r = 0.68
     deltaTheta = math.pi/6 + math.pi*random.random()/9
